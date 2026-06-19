@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anshu Dhungana | Junior Full Stack Developer Portfolio</title>
+  <meta name="description" content="ePortfolio showcasing junior full stack web development projects, covering HTML, CSS, Bootstrap, JavaScript, and architecture concepts. By Anshu Dhungana.">
+  <link rel="stylesheet" href="style.css">
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar" id="main-nav">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo" id="nav-logo">
+        <span class="logo-icon">AD</span>
+        <span>Anshu Dhungana</span>
+      </a>
+      <ul class="nav-links">
+        <li class="nav-item active"><a href="index.html" id="link-home"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li class="nav-item"><a href="full-stack.html" id="link-fullstack">Full Stack</a></li>
+        <li class="nav-item"><a href="html-demo.html" id="link-html">HTML</a></li>
+        <li class="nav-item"><a href="css-demo.html" id="link-css">CSS</a></li>
+        <li class="nav-item"><a href="bootstrap-demo.html" id="link-bootstrap">Bootstrap</a></li>
+        <li class="nav-item"><a href="js-demo.html" id="link-javascript">JavaScript</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="container hero" id="hero-section">
+    <div class="hero-content">
+      <span class="hero-badge">Junior Full Stack Developer</span>
+      <h1>Building Responsive, <br><span class="gradient-text">Full-Stack Digital Experiences</span></h1>
+      <p class="hero-subtitle">
+        Hi, I'm <strong>Anshu Dhungana</strong>. Welcome to my web development ePortfolio. This project highlights my conceptual understanding and technical skills in designing modern, user-friendly, and functional web applications.
+      </p>
+      
+      <!-- Profile Information Box -->
+      <div class="card" style="margin-bottom: 2rem; padding: 1.25rem;">
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; font-size: 0.95rem;">
+          <div>
+            <span style="color: var(--text-muted); display: block; font-size: 0.8rem; text-transform: uppercase;">Name</span>
+            <strong style="color: var(--text-primary);">Anshu Dhungana</strong>
+          </div>
+          <div>
+            <span style="color: var(--text-muted); display: block; font-size: 0.8rem; text-transform: uppercase;">Focus</span>
+            <strong style="color: var(--text-primary);">Web Applications</strong>
+          </div>
+          <div>
+            <span style="color: var(--text-muted); display: block; font-size: 0.8rem; text-transform: uppercase;">Aspiration</span>
+            <strong style="color: var(--text-primary);">Junior Full Stack Dev</strong>
+          </div>
+          <div>
+            <span style="color: var(--text-muted); display: block; font-size: 0.8rem; text-transform: uppercase;">Stack Skills</span>
+            <strong style="color: var(--text-primary);">HTML/CSS/Bootstrap/JS</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-buttons">
+        <a href="#topics-section" class="btn btn-primary" id="btn-explore">Explore Portfolio <i class="fa-solid fa-arrow-down"></i></a>
+        <a href="full-stack.html" class="btn btn-secondary" id="btn-about-fs">What is Full Stack?</a>
+      </div>
+    </div>
+    
+  </header>
+
+  <!-- Main Showcase Section -->
+  <main class="container" id="main-content" style="padding: 4rem 0;">
+    <section class="section-header" id="topics-section">
+      <h2>Module Core Topics</h2>
+      <p>Click on any of the sections below to explore deep-dive theory and interactive demonstrations constructed to showcase full stack engineering fundamentals.</p>
+    </section>
+
+    <div class="about-grid">
+      <!-- Card 1: What is Full Stack -->
+      <div class="card" id="card-fullstack">
+        <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
+        <h3 class="card-title">Full Stack Development</h3>
+        <p class="card-text">An overview of how web pages (front-end), APIs (back-end), and tables (databases) join together to build complete, functional web architectures.</p>
+        <a href="full-stack.html" class="btn btn-secondary" style="width: 100%;" id="btn-link-fs">Learn More <i class="fa-solid fa-chevron-right"></i></a>
+      </div>
+
+      <!-- Card 2: HTML -->
+      <div class="card" id="card-html">
+        <div class="card-icon"><i class="fa-brands fa-html5"></i></div>
+        <h3 class="card-title">HTML (Markup Structure)</h3>
+        <p class="card-text">Semantic layouts, structuring documents for search engines (SEO), and optimizing code for web accessibility (WCAG / screen readers).</p>
+        <a href="html-demo.html" class="btn btn-secondary" style="width: 100%;" id="btn-link-html">View Semantic Outline <i class="fa-solid fa-chevron-right"></i></a>
+      </div>
+
+      <!-- Card 3: CSS -->
+      <div class="card" id="card-css">
+        <div class="card-icon"><i class="fa-brands fa-css3-alt"></i></div>
+        <h3 class="card-title">CSS (Styling Design)</h3>
+        <p class="card-text">Responsive layouts using Flexbox and CSS Grids, custom properties (variables), modern visual filters, and animated micro-interactions.</p>
+        <a href="css-demo.html" class="btn btn-secondary" style="width: 100%;" id="btn-link-css">Open Design Sandbox <i class="fa-solid fa-chevron-right"></i></a>
+      </div>
+
+      <!-- Card 4: Bootstrap -->
+      <div class="card" id="card-bootstrap">
+        <div class="card-icon"><i class="fa-brands fa-bootstrap"></i></div>
+        <h3 class="card-title">Bootstrap Framework</h3>
+        <p class="card-text">Rapid layout construction using utility classes, responsive grid systems, and stylized ready-made components like accordions, modals, and alerts.</p>
+        <a href="bootstrap-demo.html" class="btn btn-secondary" style="width: 100%;" id="btn-link-bootstrap">Launch Grid Showcase <i class="fa-solid fa-chevron-right"></i></a>
+      </div>
+
+      <!-- Card 5: JavaScript -->
+      <div class="card" id="card-js">
+        <div class="card-icon"><i class="fa-brands fa-square-js"></i></div>
+        <h3 class="card-title">JavaScript Programming</h3>
+        <p class="card-text">Manipulating the Document Object Model (DOM), implementing localStorage database persistence, and computing real-time task progress metrics.</p>
+        <a href="js-demo.html" class="btn btn-secondary" style="width: 100%;" id="btn-link-js">Play with Task App <i class="fa-solid fa-chevron-right"></i></a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="main-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">Anshu Dhungana</div>
+      <div class="footer-text">&copy; 2026. Built as an academic portfolio assessment. All rights reserved.</div>
+    </div>
+  </footer>
+
+</body>
+</html>

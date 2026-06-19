@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap CSS Framework | Anshu Dhungana Portfolio</title>
+  <meta name="description" content="Detailed overview of the Bootstrap CSS framework. Explains responsive grid structures and includes a live catalog of alerts, accordions, and modals.">
+  <!-- Load Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Load Custom stylesheet to maintain portfolio design and dark-theme variables -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Ensure Bootstrap styling matches portfolio dark theme aesthetics */
+    body {
+      background-color: var(--bg-dark) !important;
+      color: var(--text-primary) !important;
+    }
+    .bs-card-override {
+      background-color: var(--bg-card) !important;
+      border: 1px solid var(--border-color) !important;
+      color: var(--text-primary) !important;
+      backdrop-filter: blur(12px);
+    }
+    .accordion-button {
+      background-color: rgba(22, 28, 45, 0.9) !important;
+      color: var(--text-primary) !important;
+      border: 1px solid var(--border-color) !important;
+    }
+    .accordion-button:not(.collapsed) {
+      color: var(--primary) !important;
+      background-color: rgba(99, 102, 241, 0.1) !important;
+      box-shadow: none !important;
+    }
+    .accordion-body {
+      background-color: rgba(11, 15, 25, 0.8) !important;
+      color: var(--text-secondary) !important;
+      border-top: 1px solid var(--border-color) !important;
+    }
+    .accordion-item {
+      border: 1px solid var(--border-color) !important;
+      background: transparent !important;
+    }
+    .modal-content {
+      background-color: var(--bg-dark) !important;
+      border: 1px solid var(--border-hover) !important;
+      color: var(--text-primary) !important;
+    }
+    .modal-header, .modal-footer {
+      border-color: var(--border-color) !important;
+    }
+    .btn-close {
+      filter: invert(1) !important;
+    }
+    .list-group-item {
+      background-color: transparent !important;
+      border-color: var(--border-color) !important;
+      color: var(--text-secondary) !important;
+    }
+    /* Fixed navbar flex issue from bootstrap overrides */
+    .navbar {
+      display: block !important;
+    }
+    .nav-links {
+      margin-bottom: 0 !important;
+      padding-left: 0 !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar" id="main-nav">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo" id="nav-logo">
+        <span class="logo-icon">AD</span>
+        <span>Anshu Dhungana</span>
+      </a>
+      <ul class="nav-links">
+        <li class="nav-item"><a href="index.html" id="link-home"><i class="fa-solid fa-arrow-left"></i> Home</a></li>
+        <li class="nav-item"><a href="full-stack.html" id="link-fullstack">Full Stack</a></li>
+        <li class="nav-item"><a href="html-demo.html" id="link-html">HTML</a></li>
+        <li class="nav-item"><a href="css-demo.html" id="link-css">CSS</a></li>
+        <li class="nav-item active"><a href="bootstrap-demo.html" id="link-bootstrap">Bootstrap</a></li>
+        <li class="nav-item"><a href="js-demo.html" id="link-javascript">JavaScript</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="page-header container">
+    <span class="hero-badge">Topic 4 Overview</span>
+    <h1>Bootstrap Framework</h1>
+    <p class="page-intro">
+      Leveraging rapid layout grids, utility classes, and pre-built interactive UI structures to accelerate front-end delivery pipelines.
+    </p>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="container content-grid">
+    <!-- Main Explanation -->
+    <section class="content-main">
+      <article class="card">
+        <div class="theory-block">
+          <h3><i class="fa-solid fa-window-restore"></i> What is Bootstrap?</h3>
+          <p>
+            <strong>Bootstrap</strong> is the world's most popular open-source front-end CSS framework. Originally developed by developers at Twitter, it provides a comprehensive library of pre-styled typography rules, form styles, tables, grids, and UI widgets (such as buttons, navigation bars, cards, modals, and tabs).
+          </p>
+          <p>
+            By utilizing standardized frameworks, full stack engineers avoid reinventing core styling templates for common components, drastically accelerating development velocity and ensuring layout consistency across browser versions.
+          </p>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 2rem 0;">
+
+        <div class="theory-block">
+          <h3><i class="fa-solid fa-table-cells"></i> The 12-Column Responsive Grid</h3>
+          <p>
+            At the heart of Bootstrap lies its mobile-first, fluid <strong>12-column layout grid system</strong>. It works using three main elements:
+          </p>
+          <ul>
+            <li><strong>Containers:</strong> Anchor elements wrapping the row content (<code>.container</code> or fluid width <code>.container-fluid</code>).</li>
+            <li><strong>Rows:</strong> Flexbox wrapper containers (<code>.row</code>) that contain horizontal column grids.</li>
+            <li><strong>Columns:</strong> Grid cells that scale dynamically based on screen widths (e.g. <code>.col-md-6</code> defines a column that spans 6 out of 12 slots—exactly 50% width—on medium screens and larger, but drops to 100% width on smaller mobile devices).</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Interactive Demonstration: Bootstrap Components Catalog -->
+      <article class="demo-container">
+        <div class="demo-header">
+          <div class="demo-title"><i class="fa-brands fa-bootstrap"></i> Interactive Showcase: Bootstrap Catalog</div>
+          <div class="demo-dots">
+            <span class="demo-dot demo-dot-red"></span>
+            <span class="demo-dot demo-dot-yellow"></span>
+            <span class="demo-dot demo-dot-green"></span>
+          </div>
+        </div>
+        <div class="demo-body">
+          <p style="font-size: 0.95rem; margin-bottom: 1.5rem;">
+            This section uses Bootstrap's native classes and components directly. Trigger the interactive modals, expand accordion panels, and inspect the responsive structures.
+          </p>
+
+          <!-- Row 1: Grid Demonstration & Alerts -->
+          <div class="row g-3 mb-4">
+            <!-- Grid Col 1 -->
+            <div class="col-md-6">
+              <div class="card bs-card-override h-100 p-3">
+                <h4 style="font-size: 1.1rem; color: #fff; margin-bottom: 0.75rem;"><i class="fa-solid fa-grip-lines"></i> Responsive Columns</h4>
+                <div class="row g-2 text-center" style="font-family: monospace; font-size: 0.8rem;">
+                  <div class="col-6"><div class="p-2" style="background: rgba(99,102,241,0.2); border: 1px solid var(--primary); border-radius: 4px;">col-6</div></div>
+                  <div class="col-6"><div class="p-2" style="background: rgba(99,102,241,0.2); border: 1px solid var(--primary); border-radius: 4px;">col-6</div></div>
+                  <div class="col-4"><div class="p-2" style="background: rgba(168,85,247,0.2); border: 1px solid var(--secondary); border-radius: 4px;">col-4</div></div>
+                  <div class="col-4"><div class="p-2" style="background: rgba(168,85,247,0.2); border: 1px solid var(--secondary); border-radius: 4px;">col-4</div></div>
+                  <div class="col-4"><div class="p-2" style="background: rgba(168,85,247,0.2); border: 1px solid var(--secondary); border-radius: 4px;">col-4</div></div>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.75rem; margin-bottom: 0;">
+                  Demonstrating fractional grid wrapping. Elements adjust automatically within row parameters.
+                </p>
+              </div>
+            </div>
+
+            <!-- Grid Col 2: Alerts -->
+            <div class="col-md-6">
+              <div class="card bs-card-override h-100 p-3">
+                <h4 style="font-size: 1.1rem; color: #fff; margin-bottom: 0.75rem;"><i class="fa-solid fa-triangle-exclamation"></i> Live Alerts</h4>
+                
+                <div class="alert alert-info alert-dismissible fade show py-2 px-3 mb-2" role="alert" style="font-size: 0.85rem;">
+                  <strong>Info:</strong> Rapid alerts built instantly.
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" style="padding: 10px 12px;"></button>
+                </div>
+
+                <div class="alert alert-success alert-dismissible fade show py-2 px-3 mb-0" role="alert" style="font-size: 0.85rem;">
+                  <strong>Success:</strong> Code validations approved!
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" style="padding: 10px 12px;"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: Accordion component -->
+          <div class="mb-4">
+            <h4 style="font-size: 1.1rem; color: #fff; margin-bottom: 0.75rem;"><i class="fa-solid fa-circle-question"></i> Bootstrap Interactive Accordion</h4>
+            
+            <div class="accordion" id="faqAccordion">
+              <!-- Item 1 -->
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                    Why use a CSS framework like Bootstrap?
+                  </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    CSS frameworks establish standard design patterns, reduce repetitive layout stylesheet logic, guarantee browser cross-compatibility, and accelerate prototype assembly cycles.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 2 -->
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                    Does Bootstrap require custom JavaScript to operate?
+                  </button>
+                </h2>
+                <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    No! Bootstrap utilizes dynamic pre-packaged JavaScript APIs. By importing Bootstrap's JS Bundle file, interactive behaviors like toggling menus, expanding accordions, and overlaying modals run automatically via HTML5 <code>data-bs-*</code> attributes.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3: Modal Trigger Button -->
+          <div class="text-center p-3 rounded" style="background: rgba(255,255,255,0.02); border: 1px dashed var(--border-color);">
+            <h4 style="font-size: 1.1rem; color: #fff; margin-bottom: 0.5rem;">Dynamic Overlay Modals</h4>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">
+              Click the button below to launch a responsive overlay modal rendering student credentials.
+            </p>
+            <!-- Modal Trigger Button -->
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#profileModal">
+              Launch Student Info Modal <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.8rem;"></i>
+            </button>
+          </div>
+
+        </div>
+      </article>
+    </section>
+
+    <!-- Sidebar -->
+    <aside class="content-sidebar">
+      <div class="card">
+        <h3 style="font-size: 1.2rem; margin-bottom: 1rem;"><i class="fa-solid fa-link"></i> CDN Integration</h3>
+        <p style="font-size: 0.9rem;">To use Bootstrap, load its stylesheets and JavaScript bundles using Content Delivery Networks (CDNs) in your header:</p>
+        <pre style="margin-bottom: 0; font-size: 0.75rem;"><code class="code-comment">&lt;!-- Bootstrap 5 CSS --&gt;</code>
+<code>&lt;<span class="code-tag">link</span> <span class="code-attr">href</span>=<span class="code-string">"https://cdn.jsdelivr.net/...css"</span> <span class="code-attr">rel</span>=<span class="code-string">"stylesheet"</span>&gt;
+
+&lt;<span class="code-comment">&lt;!-- Bootstrap 5 JS Bundle --&gt;</span>
+&lt;<span class="code-tag">script</span> <span class="code-attr">src</span>=<span class="code-string">"https://cdn.jsdelivr.net/...js"</span>&gt;&lt;/<span class="code-tag">script</span>&gt;</code></pre>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size: 1.2rem; margin-bottom: 1rem;"><i class="fa-solid fa-code"></i> Component Utility</h3>
+        <p style="font-size: 0.9rem;">
+          Instead of manually listening to click events with JS to toggle items, Bootstrap handles element states automatically by reading data properties.
+        </p>
+        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.75rem; font-family: monospace; font-size: 0.8rem; color: var(--text-secondary);">
+          &lt;button data-bs-toggle="modal" data-bs-target="#myModal"&gt;
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Bootstrap Modal Structure -->
+  <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="profileModalLabel"><i class="fa-solid fa-circle-user text-primary"></i> Developer Profile Card</h5>
+          <button type="button" class="btn-close" data-bs-shadow="none" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center">
+          
+          <span class="badge bg-primary mb-3">Junior Developer Candidate</span>
+          <p style="font-size: 0.9rem; margin-bottom: 1rem;">
+            Academic portfolio submission demonstrating front-end presentation construction, layout design systems, library dependencies, and local data persistence.
+          </p>
+          <ul class="list-group list-group-flush text-start">
+            <li class="list-group-item"><i class="fa-solid fa-envelope text-primary me-2"></i> anshu.dhungana@example.com</li>
+            <li class="list-group-item"><i class="fa-solid fa-globe text-primary me-2"></i> portfolio.anshudhungana.com</li>
+            <li class="list-group-item"><i class="fa-solid fa-certificate text-primary me-2"></i> Assignment Unit: Assg1-CET138</li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary py-1 px-3" data-bs-dismiss="modal">Close</button>
+          <a href="index.html" class="btn btn-primary py-1 px-3" style="font-size:0.85rem; box-shadow:none;">Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="main-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">Anshu Dhungana</div>
+      <div class="footer-text">&copy; 2026. Built as an academic portfolio assessment. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Load Bootstrap 5 JS Bundle (with Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semantic HTML | Anshu Dhungana Portfolio</title>
+  <meta name="description" content="Explore HTML5 semantic structure, its importance for search engines (SEO) and web accessibility, featuring an interactive semantic layout tool.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Semantic Visualizer Mockup layout */
+    .mock-webpage {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      background: #090d16;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 250px;
+    }
+    .mock-element {
+      border: 1px dashed rgba(255, 255, 255, 0.15);
+      border-radius: 4px;
+      padding: 0.5rem;
+      text-align: center;
+      font-family: monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .mock-element:hover {
+      border-color: rgba(255, 255, 255, 0.4);
+      color: var(--text-secondary);
+    }
+    .mock-element.highlighted {
+      background: rgba(99, 102, 241, 0.15);
+      border-color: var(--primary);
+      border-style: solid;
+      color: #818cf8;
+      font-weight: bold;
+      box-shadow: 0 0 10px var(--primary-glow);
+    }
+    .mock-grid-main {
+      display: grid;
+      grid-template-columns: 3fr 1fr;
+      gap: 6px;
+      flex: 1;
+    }
+    .mock-content-area {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar" id="main-nav">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo" id="nav-logo">
+        <span class="logo-icon">AD</span>
+        <span>Anshu Dhungana</span>
+      </a>
+      <ul class="nav-links">
+        <li class="nav-item"><a href="index.html" id="link-home"><i class="fa-solid fa-arrow-left"></i> Home</a></li>
+        <li class="nav-item"><a href="full-stack.html" id="link-fullstack">Full Stack</a></li>
+        <li class="nav-item active"><a href="html-demo.html" id="link-html">HTML</a></li>
+        <li class="nav-item"><a href="css-demo.html" id="link-css">CSS</a></li>
+        <li class="nav-item"><a href="bootstrap-demo.html" id="link-bootstrap">Bootstrap</a></li>
+        <li class="nav-item"><a href="js-demo.html" id="link-javascript">JavaScript</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="page-header container">
+    <span class="hero-badge">Topic 2 Overview</span>
+    <h1>HTML (HyperText Markup Language)</h1>
+    <p class="page-intro">
+      Mastering semantic page structures to communicate document outlines clearly to browser engines, crawlers, and assistive technologies.
+    </p>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="container content-grid">
+    <!-- Main Explanation -->
+    <section class="content-main">
+      <article class="card">
+        <div class="theory-block">
+          <h3><i class="fa-solid fa-graduation-cap"></i> Semantic Markup vs Non-Semantic Markup</h3>
+          <p>
+            HTML is the standard markup language used to structure content on the web. Historically, developers constructed layouts using generic container tags like <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code>. While functional visually, these tags carry zero structural meaning (non-semantic).
+          </p>
+          <p>
+            HTML5 introduced <strong>semantic elements</strong> that explicitly describe their content's purpose to both the browser and external systems. For instance, using <code>&lt;nav&gt;</code> tells the browser "this block contains main navigation links", whereas a nested <code>&lt;div id="nav"&gt;</code> is seen simply as generic text container blocks by screen readers.
+          </p>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 2rem 0;">
+
+        <div class="theory-block">
+          <h3><i class="fa-solid fa-magnifying-glass"></i> SEO & Web Accessibility (WCAG)</h3>
+          <p>
+            Writing clean semantic code directly impacts two vital pillars of full stack engineering:
+          </p>
+          <ul>
+            <li>
+              <strong>Search Engine Optimization (SEO):</strong> Web crawlers (like Googlebot) crawl HTML files to index content. Semantic tags help crawlers identify the main topic (<code>&lt;h1&gt;</code>), isolate supplementary articles (<code>&lt;aside&gt;</code>), and understand structural navigation pathways, boosting overall search ranking index signals.
+            </li>
+            <li>
+              <strong>Accessibility (A11y):</strong> Users with visual impairments navigate pages using screen readers. Screen readers parse semantic tags to build an interactive document map, allowing users to quickly skip to the main content area (<code>&lt;main&gt;</code>) or jump directly to footers.
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Interactive Demonstration: outline visualizer -->
+      <article class="demo-container">
+        <div class="demo-header">
+          <div class="demo-title"><i class="fa-solid fa-cubes"></i> Interactive Demonstration: Semantic Tag Laboratory</div>
+          <div class="demo-dots">
+            <span class="demo-dot demo-dot-red"></span>
+            <span class="demo-dot demo-dot-yellow"></span>
+            <span class="demo-dot demo-dot-green"></span>
+          </div>
+        </div>
+        <div class="demo-body">
+          <p style="font-size: 0.95rem; margin-bottom: 1.5rem;">
+            Click on any of the HTML5 semantic elements in the outline menu below. The simulated webpage template layout on the right will highlight where that tag belongs, alongside detailed explanations of its design rules, best practices, and SEO/Accessibility values.
+          </p>
+
+          <div class="outline-viewer-grid">
+            <!-- Left Side - Buttons -->
+            <div>
+              <h4 style="margin-bottom: 0.75rem; font-size: 0.95rem; color: #fff;">Select an HTML5 Tag:</h4>
+              <button class="tag-btn active" data-tag="header">&lt;header&gt;</button>
+              <button class="tag-btn" data-tag="nav">&lt;nav&gt;</button>
+              <button class="tag-btn" data-tag="main">&lt;main&gt;</button>
+              <button class="tag-btn" data-tag="section">&lt;section&gt;</button>
+              <button class="tag-btn" data-tag="article">&lt;article&gt;</button>
+              <button class="tag-btn" data-tag="aside">&lt;aside&gt;</button>
+              <button class="tag-btn" data-tag="footer">&lt;footer&gt;</button>
+            </div>
+
+            <!-- Right Side - Layout Highlight & Description -->
+            <div>
+              <h4 style="margin-bottom: 0.75rem; font-size: 0.95rem; color: #fff;">Layout Visualization:</h4>
+              <div class="mock-webpage">
+                <div class="mock-element highlighted" id="mock-header">&lt;header&gt;</div>
+                <div class="mock-element" id="mock-nav">&lt;nav&gt;</div>
+                <div class="mock-grid-main">
+                  <div class="mock-content-area">
+                    <div class="mock-element" id="mock-main" style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+                      &lt;main&gt;
+                      <div class="mock-element" id="mock-section" style="margin-top: 6px;">&lt;section&gt;</div>
+                      <div class="mock-element" id="mock-article" style="margin-top: 6px;">&lt;article&gt;</div>
+                    </div>
+                  </div>
+                  <div class="mock-element" id="mock-aside" style="display: flex; align-items: center; justify-content: center;">&lt;aside&gt;</div>
+                </div>
+                <div class="mock-element" id="mock-footer">&lt;footer&gt;</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Description Box below the interactive controls -->
+          <div style="margin-top: 1.5rem;">
+            <div class="tag-desc-box">
+              <h4 class="tag-desc-title" id="desc-tag-name">&lt;header&gt;</h4>
+              <p class="tag-desc-use" id="desc-tag-use">
+                Defines introductory content, headers, logos, and authorships for a document or section. It usually sits at the very top of a page but can also be used inside container widgets.
+              </p>
+              <div class="tag-desc-seo" id="desc-tag-seo">
+                <strong>Accessibility Tip:</strong> Translates to a "banner" landmark role by default, helping users locate global header contents directly.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </article>
+    </section>
+
+    <!-- Sidebar -->
+    <aside class="content-sidebar">
+      <div class="card">
+        <h3 style="font-size: 1.2rem; margin-bottom: 1rem;"><i class="fa-solid fa-code"></i> Semantic Code Sample</h3>
+        <pre><code class="code-comment">&lt;!-- Proper Semantic Structure --&gt;</code>
+<code>&lt;<span class="code-tag">header</span>&gt;
+  &lt;<span class="code-tag">h1</span>&gt;Portfolio&lt;/<span class="code-tag">h1</span>&gt;
+&lt;/<span class="code-tag">header</span>&gt;
+&lt;<span class="code-tag">nav</span>&gt;
+  &lt;<span class="code-tag">a</span> <span class="code-attr">href</span>=<span class="code-string">"#"</span>&gt;Home&lt;/<span class="code-tag">a</span>&gt;
+&lt;/<span class="code-tag">nav</span>&gt;
+&lt;<span class="code-tag">main</span>&gt;
+  &lt;<span class="code-tag">article</span>&gt;
+    &lt;<span class="code-tag">h2</span>&gt;HTML5&lt;/<span class="code-tag">h2</span>&gt;
+    &lt;<span class="code-tag">p</span>&gt;Content...&lt;/<span class="code-tag">p</span>&gt;
+  &lt;/<span class="code-tag">article</span>&gt;
+&lt;/<span class="code-tag">main</span>&gt;</code></pre>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size: 1.2rem; margin-bottom: 1rem;"><i class="fa-solid fa-lightbulb"></i> SEO Tip</h3>
+        <p style="font-size: 0.9rem;">
+          Always ensure you have only <strong>one</strong> <code>&lt;h1&gt;</code> per document. Search indexing algorithms use the <code>&lt;h1&gt;</code> tag to decipher the root topic of a page. Having multiple breaks heading structures and can dilute SEO scores.
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Footer -->
+  <footer id="main-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">Anshu Dhungana</div>
+      <div class="footer-text">&copy; 2026. Built as an academic portfolio assessment. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    const tagData = {
+      header: {
+        name: '&lt;header&gt;',
+        use: 'Defines introductory content, logos, titles, and author details for a page or local section. Usually contains headings and top-level branding elements.',
+        seo: '<strong>Accessibility Tip:</strong> Translates to a "banner" landmark role by default, helping users locate global header contents directly.'
+      },
+      nav: {
+        name: '&lt;nav&gt;',
+        use: 'Declares a block of navigation links. Used specifically for primary and secondary navigation maps, and helper tables of contents.',
+        seo: '<strong>SEO Benefit:</strong> Search bots read links inside &lt;nav&gt; prioritarily to index pathways and determine site architectures.'
+      },
+      main: {
+        name: '&lt;main&gt;',
+        use: 'Contains the primary, unique body text of the document. Content inside this tag should be unique to the document and exclude footers/sidebars.',
+        seo: '<strong>Accessibility Tip:</strong> Allows screen readers to offer a shortcut, letting users bypass global headers/navs and go straight to the primary context.'
+      },
+      section: {
+        name: '&lt;section&gt;',
+        use: 'Represents a standalone generic section of a document. Used to group thematic content blocks together, typically introduced by a heading.',
+        seo: '<strong>Best Practice:</strong> Always include a heading (h2-h6) inside a &lt;section&gt; so document indexes can title the section.'
+      },
+      article: {
+        name: '&lt;article&gt;',
+        use: 'Defines an independent, self-contained text wrapper. Content inside should make sense on its own (e.g. blog posts, forum messages, user cards).',
+        seo: '<strong>SEO Benefit:</strong> Signals to search engines that this item is a distinct, distributable asset, making it eligible for rich preview cards.'
+      },
+      aside: {
+        name: '&lt;aside&gt;',
+        use: 'Represents content indirectly related to the main content flow, like sidebars, call-out blurbs, definitions, or contextual ads.',
+        seo: '<strong>A11y Tip:</strong> Screen readers treat this as a separate landmark, allowing users to read it optionally without interrupting main page workflows.'
+      },
+      footer: {
+        name: '&lt;footer&gt;',
+        use: 'Defines the bottom area of a page or local section. Usually houses student IDs, copyright text, contact details, site maps, and privacy notices.',
+        seo: '<strong>A11y Tip:</strong> Standardizes mapping coordinates so users can jump directly to contact or copyright information on demand.'
+      }
+    };
+
+    // Add interactivity to buttons and layout mockup elements
+    const tagBtns = document.querySelectorAll('.tag-btn');
+    const mockElements = document.querySelectorAll('.mock-element');
+    const descName = document.getElementById('desc-tag-name');
+    const descUse = document.getElementById('desc-tag-use');
+    const descSeo = document.getElementById('desc-tag-seo');
+
+    function updateSelection(tagId) {
+      // Deactivate buttons
+      tagBtns.forEach(btn => {
+        if (btn.getAttribute('data-tag') === tagId) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      // Highlight mock element
+      mockElements.forEach(el => {
+        if (el.id === `mock-${tagId}`) {
+          el.classList.add('highlighted');
+        } else {
+          el.classList.remove('highlighted');
+        }
+      });
+
+      // Update descriptions
+      const data = tagData[tagId];
+      if (data) {
+        descName.innerHTML = data.name;
+        descUse.innerHTML = data.use;
+        descSeo.innerHTML = data.seo;
+      }
+    }
+
+    tagBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tag = btn.getAttribute('data-tag');
+        updateSelection(tag);
+      });
+    });
+
+    mockElements.forEach(el => {
+      el.addEventListener('click', () => {
+        const tag = el.id.replace('mock-', '');
+        updateSelection(tag);
+      });
+    });
+  </script>
+
+</body>
+</html>

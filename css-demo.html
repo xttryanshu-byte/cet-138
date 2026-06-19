@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Styling & Layouts | Anshu Dhungana Portfolio</title>
+  <meta name="description" content="Learn CSS fundamentals: Cascade, Box Model, Flexbox, Grid, and variables. Features an interactive CSS Style Lab with live previews and copyable code generator.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar" id="main-nav">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo" id="nav-logo">
+        <span class="logo-icon">AD</span>
+        <span>Anshu Dhungana</span>
+      </a>
+      <ul class="nav-links">
+        <li class="nav-item"><a href="index.html" id="link-home"><i class="fa-solid fa-arrow-left"></i> Home</a></li>
+        <li class="nav-item"><a href="full-stack.html" id="link-fullstack">Full Stack</a></li>
+        <li class="nav-item"><a href="html-demo.html" id="link-html">HTML</a></li>
+        <li class="nav-item active"><a href="css-demo.html" id="link-css">CSS</a></li>
+        <li class="nav-item"><a href="bootstrap-demo.html" id="link-bootstrap">Bootstrap</a></li>
+        <li class="nav-item"><a href="js-demo.html" id="link-javascript">JavaScript</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="page-header container">
+    <span class="hero-badge">Topic 3 Overview</span>
+    <h1>CSS (Cascading Style Sheets)</h1>
+    <p class="page-intro">
+      Understanding stylesheets, the Box Model, layout engines (Flexbox and Grid), and custom property variables that power clean visual systems.
+    </p>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="container content-grid">
+    <!-- Main Explanation -->
+    <section class="content-main">
+      <article class="card">
+        <div class="theory-block">
+          <h3><i class="fa-solid fa-layer-group"></i> CSS Cascade & Specificity</h3>
+          <p>
+            CSS governs the visual representation of HTML elements. The <strong>Cascade</strong> is the algorithm that determines how styles merge when multiple rules compete for the same element. It resolves styling conflicts based on three priorities:
+          </p>
+          <ol>
+            <li><strong>Source Order:</strong> Rules declared lower in the stylesheet override rules declared higher up.</li>
+            <li><strong>Specificity:</strong> Inline styles > ID selectors (<code>#id</code>) > Class/Attribute selectors (<code>.class</code>) > Element tags (<code>div</code>).</li>
+            <li><strong>Importance:</strong> The <code>!important</code> flag overrides standard cascading rules. (Used sparingly as a best practice).</li>
+          </ol>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 2rem 0;">
+
+        <div class="theory-block">
+          <h3><i class="fa-solid fa-box"></i> The CSS Box Model</h3>
+          <p>
+            Every element in HTML is modeled as a rectangular box. The <strong>CSS Box Model</strong> dictates how the total footprint of an element is calculated:
+          </p>
+          <ul>
+            <li><strong>Content:</strong> The text, image, or children nested inside the container.</li>
+            <li><strong>Padding:</strong> Transparent inner space wrapping content inside the border boundary.</li>
+            <li><strong>Border:</strong> A styled outline enclosing the padding and content.</li>
+            <li><strong>Margin:</strong> Transparent outer space separating this element from neighboring tags.</li>
+          </ul>
+          <p style="font-size: 0.95rem; background: rgba(255, 255, 255, 0.03); padding: 0.75rem; border-radius: var(--radius-sm); border-left: 3px solid var(--primary);">
+            Using <code>box-sizing: border-box;</code> ensures that borders and paddings are included within the element's defined width and height, preventing layout breaks.
+          </p>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 2rem 0;">
+
+        <div class="theory-block">
+          <h3><i class="fa-solid fa-grip"></i> Flexbox vs. CSS Grid</h3>
+          <p>
+            Modern CSS layouts rely heavily on Flexbox and Grid layout models:
+          </p>
+          <ul>
+            <li><strong>CSS Flexbox:</strong> Designed for one-dimensional layouts (either columns or rows). Excellent for aligning items, distributing space, and wrapping navbar links.</li>
+            <li><strong>CSS Grid:</strong> Designed for two-dimensional layouts (both rows and columns simultaneously). Perfect for page-level structural cards, complex dashboards, and asymmetrical displays.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Interactive Demonstration: CSS Lab -->
+      <article class="demo-container">
+        <div class="demo-header">
+          <div class="demo-title"><i class="fa-solid fa-flask"></i> Interactive Demonstration: CSS Styling Laboratory</div>
+          <div class="demo-dots">
+            <span class="demo-dot demo-dot-red"></span>
+            <span class="demo-dot demo-dot-yellow"></span>
+            <span class="demo-dot demo-dot-green"></span>
+          </div>
+        </div>
+        <div class="demo-body">
+          <p style="font-size: 0.95rem; margin-bottom: 1.5rem;">
+            Adjust the sliders and color presets below. You will see the preview box on the right update its style in real time. The generated CSS rules below update synchronously for instant copy-pasting.
+          </p>
+
+          <div class="css-lab-grid">
+            <!-- Left Side: Controls -->
+            <div>
+              <div class="slider-group">
+                <label for="pad-slider">Padding: <span id="val-padding">20px</span></label>
+                <input type="range" id="pad-slider" min="10" max="40" value="20">
+              </div>
+
+              <div class="slider-group">
+                <label for="radius-slider">Border Radius: <span id="val-radius">12px</span></label>
+                <input type="range" id="radius-slider" min="0" max="30" value="12">
+              </div>
+
+              <div class="slider-group">
+                <label for="shadow-slider">Box Shadow Blur: <span id="val-shadow">15px</span></label>
+                <input type="range" id="shadow-slider" min="0" max="30" value="15">
+              </div>
+
+              <div class="slider-group">
+                <label style="margin-bottom: 0.25rem;">Background Gradient Color:</label>
+                <div class="color-presets">
+                  <!-- Preset 1: Violet/Indigo -->
+                  <button class="preset-btn active" id="color-purple" style="background: linear-gradient(135deg, #6366f1, #a855f7);" data-start="#6366f1" data-end="#a855f7"></button>
+                  <!-- Preset 2: Orange/Pink -->
+                  <button class="preset-btn" id="color-sunset" style="background: linear-gradient(135deg, #f97316, #ec4899);" data-start="#f97316" data-end="#ec4899"></button>
+                  <!-- Preset 3: Emerald/Teal -->
+                  <button class="preset-btn" id="color-emerald" style="background: linear-gradient(135deg, #10b981, #06b6d4);" data-start="#10b981" data-end="#06b6d4"></button>
+                  <!-- Preset 4: Steel Blue -->
+                  <button class="preset-btn" id="color-steel" style="background: linear-gradient(135deg, #3b82f6, #1e3a8a);" data-start="#3b82f6" data-end="#1e3a8a"></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side: Preview -->
+            <div class="css-lab-preview">
+              <div class="preview-box" id="lab-box" style="background: linear-gradient(135deg, #6366f1, #a855f7); padding: 20px; border-radius: 12px; box-shadow: 0 8px 15px rgba(99, 102, 241, 0.3);">
+                <div style="color: #fff; font-size: 0.9rem;">
+                  <i class="fa-solid fa-wand-magic-sparkles" style="font-size: 1.5rem; margin-bottom: 0.5rem; display: block;"></i>
+                  Interactive Preview
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Code Output -->
+          <div class="css-lab-output">
+            <button class="copy-btn" id="btn-copy-css"><i class="fa-regular fa-copy"></i> Copy CSS</button>
+            <pre><code id="css-output">.preview-box {
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 15px rgba(99, 102, 241, 0.3);
+}</code></pre>
+          </div>
+
+        </div>
+      </article>
+    </section>
+
+    <!-- Sidebar -->
+    <aside class="content-sidebar">
+      <div class="card">
+        <h3 style="font-size: 1.2rem; margin-bottom: 1rem;"><i class="fa-solid fa-palette"></i> CSS Variables</h3>
+        <p style="font-size: 0.9rem;">
+          CSS Custom Properties (Variables) allow you to store styling constants in a centralized place, e.g. <code>:root</code>. This enables site-wide design flexibility and rapid adjustments.
+        </p>
+        <pre style="margin-bottom: 0;"><code class="code-comment">/* CSS Custom Properties */</code>
+<code><span class="code-keyword">:root</span> {
+  <span class="code-attr">--primary</span>: #6366f1;
+  <span class="code-attr">--radius-md</span>: 12px;
+}
+<span class="code-keyword">.card</span> {
+  <span class="code-attr">background</span>: var(--primary);
+  <span class="code-attr">border-radius</span>: var(--radius-md);
+}</code></pre>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size: 1.2rem; margin-bottom: 1rem;"><i class="fa-solid fa-star"></i> Pro-Tip</h3>
+        <p style="font-size: 0.9rem;">
+          Using gradients with a dark mode background creates a high-fidelity glowing aesthetic. To make designs look modern, keep colors within cohesive temperature ranges (e.g. purples blending with blue, or pinks blending with orange).
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Footer -->
+  <footer id="main-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">Anshu Dhungana</div>
+      <div class="footer-text">&copy; 2026. Built as an academic portfolio assessment. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    const padSlider = document.getElementById('pad-slider');
+    const radiusSlider = document.getElementById('radius-slider');
+    const shadowSlider = document.getElementById('shadow-slider');
+    const colorBtns = document.querySelectorAll('.preset-btn');
+    const labBox = document.getElementById('lab-box');
+    const cssOutput = document.getElementById('css-output');
+    const btnCopy = document.getElementById('btn-copy-css');
+
+    // Values indicators
+    const valPadding = document.getElementById('val-padding');
+    const valRadius = document.getElementById('val-radius');
+    const valShadow = document.getElementById('val-shadow');
+
+    let startColor = '#6366f1';
+    let endColor = '#a855f7';
+
+    function updateBoxStyles() {
+      const padVal = padSlider.value;
+      const radVal = radiusSlider.value;
+      const shadowVal = shadowSlider.value;
+
+      // Update text
+      valPadding.textContent = `${padVal}px`;
+      valRadius.textContent = `${radVal}px`;
+      valShadow.textContent = `${shadowVal}px`;
+
+      // Apply styles
+      labBox.style.padding = `${padVal}px`;
+      labBox.style.borderRadius = `${radVal}px`;
+      
+      const shadowColor = startColor === '#6366f1' ? 'rgba(99, 102, 241, 0.3)' : 
+                          startColor === '#f97316' ? 'rgba(249, 115, 22, 0.3)' :
+                          startColor === '#10b981' ? 'rgba(16, 185, 129, 0.3)' : 'rgba(59, 130, 246, 0.3)';
+                          
+      labBox.style.boxShadow = `0 8px ${shadowVal}px ${shadowColor}`;
+      labBox.style.background = `linear-gradient(135deg, ${startColor}, ${endColor})`;
+
+      // Update Code Text
+      cssOutput.textContent = `.preview-box {
+  background: linear-gradient(135deg, ${startColor}, ${endColor});
+  padding: ${padVal}px;
+  border-radius: ${radVal}px;
+  box-shadow: 0 8px ${shadowVal}px ${shadowColor};
+}`;
+    }
+
+    // Sliders input events
+    padSlider.addEventListener('input', updateBoxStyles);
+    radiusSlider.addEventListener('input', updateBoxStyles);
+    shadowSlider.addEventListener('input', updateBoxStyles);
+
+    // Color presets click events
+    colorBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        colorBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        startColor = btn.getAttribute('data-start');
+        endColor = btn.getAttribute('data-end');
+        
+        updateBoxStyles();
+      });
+    });
+
+    // Copy to clipboard
+    btnCopy.addEventListener('click', () => {
+      const textToCopy = cssOutput.textContent;
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        btnCopy.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+        setTimeout(() => {
+          btnCopy.innerHTML = '<i class="fa-regular fa-copy"></i> Copy CSS';
+        }, 1500);
+      }).catch(err => {
+        console.error('Failed to copy text: ', err);
+      });
+    });
+
+    // Initialize
+    updateBoxStyles();
+  </script>
+
+</body>
+</html>

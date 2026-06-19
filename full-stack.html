@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What is Full Stack Development? | Anshu Dhungana Portfolio</title>
+  <meta name="description" content="Detailed explanation of Full Stack Development, detailing front-end client, back-end servers, database models, and deployment, including an interactive simulator.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Simulator Styles */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1rem;
+      align-items: center;
+      justify-items: center;
+      position: relative;
+      margin: 2rem 0;
+      padding: 1.5rem;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+    }
+    .sim-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      width: 100%;
+      max-width: 140px;
+      z-index: 2;
+      transition: all 0.3s ease;
+    }
+    .sim-node.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 15px var(--primary-glow);
+      background: rgba(99, 102, 241, 0.1);
+    }
+    .sim-node i {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-muted);
+    }
+    .sim-node.active i {
+      color: var(--primary);
+    }
+    .sim-path {
+      position: absolute;
+      top: 50%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      z-index: 1;
+    }
+    #path-client-server {
+      left: 25%;
+      width: 20%;
+    }
+    #path-server-db {
+      left: 55%;
+      width: 20%;
+    }
+    .sim-packet {
+      position: absolute;
+      top: -4px;
+      left: 0;
+      width: 12px;
+      height: 12px;
+      background: var(--secondary);
+      border-radius: 50%;
+      display: none;
+      box-shadow: 0 0 8px var(--secondary);
+    }
+    .sim-log-box {
+      background: #090d16;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      min-height: 120px;
+      max-height: 180px;
+      overflow-y: auto;
+      margin-top: 1rem;
+    }
+    .sim-log-line {
+      margin-bottom: 4px;
+      border-left: 2px solid transparent;
+      padding-left: 6px;
+    }
+    .sim-log-line.info { border-color: var(--primary); color: #818cf8; }
+    .sim-log-line.success { border-color: var(--accent); color: #34d399; }
+    .sim-log-line.warning { border-color: var(--secondary); color: #c084fc; }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar" id="main-nav">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo" id="nav-logo">
+        <span class="logo-icon">AD</span>
+        <span>Anshu Dhungana</span>
+      </a>
+      <ul class="nav-links">
+        <li class="nav-item"><a href="index.html" id="link-home"><i class="fa-solid fa-arrow-left"></i> Home</a></li>
+        <li class="nav-item active"><a href="full-stack.html" id="link-fullstack">Full Stack</a></li>
+        <li class="nav-item"><a href="html-demo.html" id="link-html">HTML</a></li>
+        <li class="nav-item"><a href="css-demo.html" id="link-css">CSS</a></li>
+        <li class="nav-item"><a href="bootstrap-demo.html" id="link-bootstrap">Bootstrap</a></li>
+        <li class="nav-item"><a href="js-demo.html" id="link-javascript">JavaScript</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="page-header container">
+    <span class="hero-badge">Topic 1 Overview</span>
+    <h1>What is Full Stack Development?</h1>
+    <p class="page-intro">
+      Understanding client-side presentation layers, business logic middleware, and database engines that power modern multi-tiered web architectures.
+    </p>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="container content-grid">
+    <!-- Main Explanation -->
+    <section class="content-main">
+      <article class="card">
+        <div class="theory-block">
+          <h3><i class="fa-solid fa-book-open"></i> Conceptual Definition</h3>
+          <p>
+            <strong>Full Stack Development</strong> refers to the practice of building both the user-facing front-end client interface and the back-end application server logic, including server processes, microservices, and databases. A full stack developer is equipped to work across the entire stack of an application.
+          </p>
+          <p>
+            In modern software engineering, applications are commonly divided into three primary layers, structured to support separation of concerns:
+          </p>
+          <ul>
+            <li><strong>The Presentation Layer (Front-End):</strong> What the user interacts with inside their browser. Built with HTML, CSS, JavaScript, and frameworks (React, Angular, Vue).</li>
+            <li><strong>The Application/Logic Layer (Back-End):</strong> Processes inputs, coordinates workflows, validates parameters, and runs calculations. Written in Node.js, Python, C#, or Java.</li>
+            <li><strong>The Database Layer (Storage):</strong> Safely stores and structures application data. Examples include MySQL, PostgreSQL (Relational) or MongoDB (Document/NoSQL).</li>
+          </ul>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 2rem 0;">
+
+        <div class="theory-block">
+          <h3><i class="fa-solid fa-network-wired"></i> The Request-Response Cycle</h3>
+          <p>
+            The fundamental communication mechanism on the web is the <strong>HTTP Request-Response lifecycle</strong>. The process follows a structured sequence:
+          </p>
+          <ol>
+            <li><strong>Initiation:</strong> The client browser triggers an action (e.g., clicking 'Search') and transmits an HTTP request (GET, POST, etc.) across the network.</li>
+            <li><strong>Processing:</strong> The Back-End Web Server receives the request via an API routing endpoint, checks authentication status, and executes server-side business logic.</li>
+            <li><strong>Database Interaction:</strong> If required, the back-end server queries the database layer to retrieve, modify, or insert records.</li>
+            <li><strong>Transmission:</strong> The database returns data to the server, which converts it to a standard format (usually JSON) and sends a response back to the client.</li>
+            <li><strong>Rendering:</strong> The browser parses the response, updates state, and renders changes dynamically to the screen.</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- Interactive Demonstration: request response simulator -->
+      <article class="demo-container">
+        <div class="demo-header">
+          <div class="demo-title"><i class="fa-solid fa-desktop"></i> Interactive Demonstration: Client-Server Simulator</div>
+          <div class="demo-dots">
+            <span class="demo-dot demo-dot-red"></span>
+            <span class="demo-dot demo-dot-yellow"></span>
+            <span class="demo-dot demo-dot-green"></span>
+          </div>
+        </div>
+        <div class="demo-body">
+          <p style="font-size: 0.95rem; margin-bottom: 1rem;">
+            Click the button below to trigger a live simulation of a client requesting a list of products. Watch how the request data packet travels through the back-end server to query the database, then returns to render the results on the client!
+          </p>
+
+          <!-- Simulator Workspace -->
+          <div class="sim-grid">
+            <div class="sim-node" id="node-client">
+              <i class="fa-solid fa-laptop-code"></i>
+              <strong>1. Client</strong>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Web Browser</span>
+            </div>
+            
+            <div class="sim-path" id="path-client-server">
+              <div class="sim-packet" id="packet-1"></div>
+            </div>
+
+            <div class="sim-node" id="node-server">
+              <i class="fa-solid fa-server"></i>
+              <strong>2. API Server</strong>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Node.js Middleware</span>
+            </div>
+
+            <div class="sim-path" id="path-server-db">
+              <div class="sim-packet" id="packet-2"></div>
+            </div>
+
+            <div class="sim-node" id="node-db">
+              <i class="fa-solid fa-database"></i>
+              <strong>3. Database</strong>
+              <span style="font-size:0.75rem; color:var(--text-muted);">PostgreSQL DB</span>
+            </div>
+          </div>
+
+          <div style="text-align: center;">
+            <button class="btn btn-primary" id="btn-trigger-sim">Simulate API GET Request</button>
+          </div>
+
+          <div class="sim-log-box" id="sim-log">
+            <div class="sim-log-line info">> Simulator ready. Click the button to send a GET /api/products request.</div>
+          </div>
+
+          <!-- Product Table Area inside Client -->
+          <div id="sim-render-target" style="display:none; margin-top: 1.5rem; animation: fadeIn 0.5s ease;">
+            <h4 style="margin-bottom: 0.5rem; font-size: 0.95rem; color: var(--accent);"><i class="fa-solid fa-check-double"></i> Client Rendered Results:</h4>
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; background: rgba(255,255,255,0.02); border-radius: var(--radius-sm); overflow: hidden;">
+              <thead>
+                <tr style="background: rgba(99, 102, 241, 0.15); text-align: left;">
+                  <th style="padding: 8px; border-bottom: 1px solid var(--border-color);">Product ID</th>
+                  <th style="padding: 8px; border-bottom: 1px solid var(--border-color);">Item Name</th>
+                  <th style="padding: 8px; border-bottom: 1px solid var(--border-color);">Category</th>
+                  <th style="padding: 8px; border-bottom: 1px solid var(--border-color);">Stock Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">PROD-001</td>
+                  <td style="padding: 8px; border-bottom: 1px solid var(--border-color); color: #fff;">HTML5 Framework Layout</td>
+                  <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">Front-End</td>
+                  <td style="padding: 8px; border-bottom: 1px solid var(--border-color); color: var(--accent);">In Stock (12)</td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">PROD-002</td>
+                  <td style="padding: 8px; border-bottom: 1px solid var(--border-color); color: #fff;">CSS Custom Variable Kit</td>
+                  <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">Design</td>
+                  <td style="padding: 8px; border-bottom: 1px solid var(--border-color); color: var(--accent);">In Stock (4)</td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">PROD-003</td>
+                  <td style="padding: 8px; border-bottom: 1px solid var(--border-color); color: #fff;">JavaScript WebSockets API</td>
+                  <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">Back-End</td>
+                  <td style="padding: 8px; border-bottom: 1px solid var(--border-color); color: #f59e0b;">Low Stock (2)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </article>
+    </section>
+
+    <!-- Sidebar with Architecture Diagram -->
+    <aside class="content-sidebar">
+      <div class="card">
+        <h3 style="font-size: 1.2rem; margin-bottom: 1rem;"><i class="fa-solid fa-sitemap"></i> Stack Architecture</h3>
+        <p style="font-size: 0.9rem;">The visual relationship between clients, application routers, endpoints, middleware business logic, and databases.</p>
+        
+        <div class="arch-diagram-wrapper">
+          <img src="fullstack-architecture.png" alt="Full Stack Architecture Diagram illustrating Front-End, Back-End, and Database Connection Layer" class="img-fluid" id="arch-img">
+          <div class="arch-diagram-caption">Isometric diagram of full stack web layer pathways.</div>
+        </div>
+
+        <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 1rem; font-size: 0.85rem;">
+          <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem; color: #fff;"><i class="fa-solid fa-bolt"></i> Key Highlights</h4>
+          <ul style="padding-left: 1.2rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0;">
+            <li>Client queries server via asynchronous HTTP standard endpoints.</li>
+            <li>Back-end validates requests and handles secure transactions.</li>
+            <li>Database isolates state changes and manages tables and index logs.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size: 1.2rem; margin-bottom: 1rem;"><i class="fa-solid fa-code-branch"></i> About This Code</h3>
+        <p style="font-size: 0.9rem;">
+          The request-response simulator is coded using vanilla Javascript triggers that listen to user clicks, animate structural CSS absolute-position nodes, print system log streams, and toggle DOM tables.
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Footer -->
+  <footer id="main-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">Anshu Dhungana</div>
+      <div class="footer-text">&copy; 2026. Built as an academic portfolio assessment. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('btn-trigger-sim').addEventListener('click', function() {
+      const btn = this;
+      const log = document.getElementById('sim-log');
+      const table = document.getElementById('sim-render-target');
+      const client = document.getElementById('node-client');
+      const server = document.getElementById('node-server');
+      const db = document.getElementById('node-db');
+      const pack1 = document.getElementById('packet-1');
+      const pack2 = document.getElementById('packet-2');
+
+      // Reset
+      btn.disabled = true;
+      table.style.display = 'none';
+      log.innerHTML = '';
+      client.classList.remove('active');
+      server.classList.remove('active');
+      db.classList.remove('active');
+      pack1.style.display = 'none';
+      pack2.style.display = 'none';
+
+      // Stage 1: Client sends request
+      addLogLine('info', 'Client: User clicked button. Initiating GET /api/products request.');
+      client.classList.add('active');
+      
+      setTimeout(() => {
+        addLogLine('info', 'Network: Request packet travelling from Client to Server...');
+        pack1.style.display = 'block';
+        pack1.style.animation = 'packetGo 1s forwards linear';
+      }, 500);
+
+      // Stage 2: Server receives request
+      setTimeout(() => {
+        pack1.style.display = 'none';
+        server.classList.add('active');
+        addLogLine('warning', 'API Server: Received request on route "/api/products". Routing handler matching dynamic path.');
+        addLogLine('warning', 'API Server: Verifying authorization headers... OK. Parsing queries... OK.');
+      }, 1500);
+
+      // Stage 3: Server queries DB
+      setTimeout(() => {
+        addLogLine('warning', 'API Server: Dispatching database query: SELECT * FROM products WHERE status = \'active\'');
+        pack2.style.display = 'block';
+        pack2.style.animation = 'packetGoServerDb 1s forwards linear';
+      }, 2500);
+
+      // Stage 4: DB receives query and queries filesystem
+      setTimeout(() => {
+        pack2.style.display = 'none';
+        db.classList.add('active');
+        addLogLine('success', 'Database: Query received. Scanning index logs in products table... matches: 3 rows found.');
+        addLogLine('success', 'Database: Returning rows back to server process buffer.');
+      }, 3500);
+
+      // Stage 5: DB returns data, Server parses
+      setTimeout(() => {
+        db.classList.remove('active');
+        addLogLine('warning', 'API Server: Payload received from Database. Formatting object array to JSON structure.');
+        addLogLine('warning', 'API Server: Sending response header HTTP 200 OK Content-Type: application/json.');
+        
+        // return packet back
+        pack2.style.display = 'block';
+        pack2.style.animation = 'packetReturnServerDb 1s forwards linear';
+      }, 4500);
+
+      // Stage 6: Client receives and renders
+      setTimeout(() => {
+        pack2.style.display = 'none';
+        pack1.style.display = 'block';
+        pack1.style.animation = 'packetReturnClientServer 1s forwards linear';
+      }, 5500);
+
+      setTimeout(() => {
+        pack1.style.display = 'none';
+        server.classList.remove('active');
+        addLogLine('success', 'Client: Received response payload (status: 200). Parsing JSON.');
+        addLogLine('success', 'Client: Mapping product arrays to HTML table elements. Re-rendering browser DOM.');
+        table.style.display = 'block';
+        btn.disabled = false;
+      }, 6500);
+    });
+
+    function addLogLine(type, text) {
+      const log = document.getElementById('sim-log');
+      const date = new Date().toLocaleTimeString();
+      const div = document.createElement('div');
+      div.className = `sim-log-line ${type}`;
+      div.innerHTML = `[${date}] > ${text}`;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+  </script>
+
+  <style>
+    /* Simulation Animation Definitions */
+    @keyframes packetGo {
+      0% { left: 0%; transform: scale(1); }
+      100% { left: 100%; transform: scale(1); }
+    }
+    @keyframes packetGoServerDb {
+      0% { left: 0%; transform: scale(1); }
+      100% { left: 100%; transform: scale(1); }
+    }
+    @keyframes packetReturnServerDb {
+      0% { left: 100%; transform: scale(1.1); background: var(--primary); }
+      100% { left: 0%; transform: scale(1.1); background: var(--primary); }
+    }
+    @keyframes packetReturnClientServer {
+      0% { left: 100%; transform: scale(1.1); background: var(--primary); }
+      100% { left: 0%; transform: scale(1.1); background: var(--primary); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+
+</body>
+</html>

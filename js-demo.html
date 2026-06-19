@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Programming | Anshu Dhungana Portfolio</title>
+  <meta name="description" content="Explore JavaScript, the DOM, Web Storage API, and event cycles. Includes a fully functional LocalStorage-persisted Task & Project Tracker.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Javascript Demo specific styles */
+    .progress-bar-container {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 50px;
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar" id="main-nav">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo" id="nav-logo">
+        <span class="logo-icon">AD</span>
+        <span>Anshu Dhungana</span>
+      </a>
+      <ul class="nav-links">
+        <li class="nav-item"><a href="index.html" id="link-home"><i class="fa-solid fa-arrow-left"></i> Home</a></li>
+        <li class="nav-item"><a href="full-stack.html" id="link-fullstack">Full Stack</a></li>
+        <li class="nav-item"><a href="html-demo.html" id="link-html">HTML</a></li>
+        <li class="nav-item"><a href="css-demo.html" id="link-css">CSS</a></li>
+        <li class="nav-item"><a href="bootstrap-demo.html" id="link-bootstrap">Bootstrap</a></li>
+        <li class="nav-item active"><a href="js-demo.html" id="link-javascript">JavaScript</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="page-header container">
+    <span class="hero-badge">Topic 5 Overview</span>
+    <h1>JavaScript (Dynamic Scripting)</h1>
+    <p class="page-intro">
+      Implementing logic, capturing event cycles, mutating Document Object Model (DOM) nodes, and persisting state data in client-side storage buffers.
+    </p>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="container content-grid">
+    <!-- Main Explanation -->
+    <section class="content-main">
+      <article class="card">
+        <div class="theory-block">
+          <h3><i class="fa-solid fa-laptop-code"></i> What is JavaScript?</h3>
+          <p>
+            <strong>JavaScript</strong> (JS) is a high-level, interpreted programming language that serves as one of the core technologies of the World Wide Web. While HTML defines page structure and CSS handles visual styles, JavaScript injects interactivity, logic, data validations, and async behaviors.
+          </p>
+          <p>
+            Inside a browser, the JavaScript engine interprets scripts to manipulate the **Document Object Model (DOM)**. The DOM is a programming interface that represents HTML structures as a node tree, allowing JS to dynamically read, add, delete, or alter HTML elements and CSS styles.
+          </p>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 2rem 0;">
+
+        <div class="theory-block">
+          <h3><i class="fa-solid fa-database"></i> Web Storage: localStorage vs sessionStorage</h3>
+          <p>
+            To enable application data persistence without querying a remote back-end database, HTML5 provides **Web Storage API** engines:
+          </p>
+          <ul>
+            <li>
+              <strong>localStorage:</strong> Stores key-value text pairs on the user's browser with no expiration date. The data remains saved even when the user closes their tabs or restarts their computer.
+            </li>
+            <li>
+              <strong>sessionStorage:</strong> Operates similarly to localStorage, but is sandboxed to the active window context. The stored key-value pairs are cleared the second the user closes that tab.
+            </li>
+          </ul>
+          <p style="font-size: 0.95rem; background: rgba(255, 255, 255, 0.03); padding: 0.75rem; border-radius: var(--radius-sm); border-left: 3px solid var(--primary); margin-top: 1rem;">
+            Both storage APIs only accept string data. Developers use <code>JSON.stringify()</code> to serialize Javascript objects into text before saving, and <code>JSON.parse()</code> to extract text back into structured arrays.
+          </p>
+        </div>
+      </article>
+
+      <!-- Interactive Demonstration: JS Project Tracker -->
+      <article class="demo-container">
+        <div class="demo-header">
+          <div class="demo-title"><i class="fa-solid fa-check-double"></i> Interactive App: LocalStorage Task Tracker</div>
+          <div class="demo-dots">
+            <span class="demo-dot demo-dot-red"></span>
+            <span class="demo-dot demo-dot-yellow"></span>
+            <span class="demo-dot demo-dot-green"></span>
+          </div>
+        </div>
+        <div class="demo-body">
+          <p style="font-size: 0.95rem; margin-bottom: 1.5rem;">
+            Use this task tracker to manage developer tasks. Tasks are stored in your browser's <code>localStorage</code>, so they will survive browser page refreshes!
+          </p>
+
+          <!-- Real-time Progress Bar -->
+          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; margin-bottom: 0.35rem; color: var(--text-secondary);">
+            <span>Project Completion Progress</span>
+            <strong id="progress-percent">0%</strong>
+          </div>
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+          </div>
+
+          <!-- Input Group -->
+          <div class="todo-input-group">
+            <input type="text" class="form-control" id="todo-input" placeholder="Enter new developer task name..." aria-label="New Task Title">
+            <select class="form-control todo-select" id="todo-category" aria-label="Task Category">
+              <option value="frontend">Front-End</option>
+              <option value="backend">Back-End</option>
+              <option value="design">Design</option>
+            </select>
+            <button class="btn btn-primary" id="btn-add-todo" style="padding: 0 1.25rem;"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+
+          <!-- Filters -->
+          <div class="todo-filters">
+            <button class="filter-btn active" data-filter="all">All Tasks</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+          </div>
+
+          <!-- Lists Container -->
+          <div class="todo-list" id="todo-list-container">
+            <!-- Dynamic task rows injected here -->
+          </div>
+
+          <!-- Stats Footer -->
+          <div class="todo-stats">
+            <span id="todo-count">0 items remaining</span>
+            <button class="btn btn-secondary" id="btn-clear-completed" style="font-size: 0.75rem; padding: 4px 10px; border-radius: var(--radius-sm);">Clear Completed</button>
+          </div>
+
+        </div>
+      </article>
+    </section>
+
+    <!-- Sidebar -->
+    <aside class="content-sidebar">
+      <div class="card">
+        <h3 style="font-size: 1.2rem; margin-bottom: 1rem;"><i class="fa-solid fa-code"></i> JSON Serialization</h3>
+        <p style="font-size: 0.9rem;">
+          Writing code structures to Web Storage engines requires string configurations:
+        </p>
+        <pre style="margin-bottom: 0; font-size: 0.8rem;"><code class="code-comment">// Storing structured objects</code>
+<code><span class="code-keyword">const</span> data = [{ id: 1 }];
+localStorage.setItem(
+  <span class="code-string">'tasks'</span>, 
+  JSON.stringify(data)
+);
+
+<span class="code-comment">// Extracting structures back</span>
+<span class="code-keyword">const</span> list = JSON.parse(
+  localStorage.getItem(<span class="code-string">'tasks'</span>)
+);</code></pre>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size: 1.2rem; margin-bottom: 1rem;"><i class="fa-solid fa-circle-nodes"></i> Event Delegation</h3>
+        <p style="font-size: 0.9rem;">
+          Instead of attaching individual click listeners to every checkbox or trash icon, this app listens once to bubbles on the root list container, fetching dynamic item IDs instantly.
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Footer -->
+  <footer id="main-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">Anshu Dhungana</div>
+      <div class="footer-text">&copy; 2026. Built as an academic portfolio assessment. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Task data model structure
+    let tasks = [];
+
+    // Elements cache
+    const todoInput = document.getElementById('todo-input');
+    const todoCategory = document.getElementById('todo-category');
+    const btnAdd = document.getElementById('btn-add-todo');
+    const listContainer = document.getElementById('todo-list-container');
+    const todoCount = document.getElementById('todo-count');
+    const progressFill = document.getElementById('progress-fill');
+    const progressPercent = document.getElementById('progress-percent');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const btnClearCompleted = document.getElementById('btn-clear-completed');
+
+    let currentFilter = 'all';
+
+    // Load initial tasks from localStorage
+    function init() {
+      const storedTasks = localStorage.getItem('anshu_portfolio_tasks');
+      if (storedTasks) {
+        try {
+          tasks = JSON.parse(storedTasks);
+        } catch (e) {
+          tasks = [];
+        }
+      } else {
+        // Mock default tasks if storage empty
+        tasks = [
+          { id: '1', title: 'Plan directory structure and files', category: 'design', completed: true },
+          { id: '2', title: 'Write semantic HTML5 layout containers', category: 'frontend', completed: true },
+          { id: '3', title: 'Implement interactive Javascript logic modules', category: 'backend', completed: false }
+        ];
+        saveTasks();
+      }
+      render();
+    }
+
+    // Save tasks to localStorage
+    function saveTasks() {
+      localStorage.setItem('anshu_portfolio_tasks', JSON.stringify(tasks));
+    }
+
+    // Render tasks based on filters and compute progress stats
+    function render() {
+      listContainer.innerHTML = '';
+      
+      // Filter logic
+      const filteredTasks = tasks.filter(task => {
+        if (currentFilter === 'active') return !task.completed;
+        if (currentFilter === 'completed') return task.completed;
+        return true; // 'all'
+      });
+
+      if (filteredTasks.length === 0) {
+        listContainer.innerHTML = `
+          <div style="text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.9rem;">
+            <i class="fa-solid fa-folder-open" style="font-size: 1.5rem; margin-bottom: 0.5rem; display: block;"></i>
+            No tasks found. Add a task to get started!
+          </div>
+        `;
+      } else {
+        filteredTasks.forEach(task => {
+          const item = document.createElement('div');
+          item.className = `todo-item ${task.completed ? 'completed' : ''}`;
+          item.setAttribute('data-id', task.id);
+          
+          item.innerHTML = `
+            <div class="todo-item-left">
+              <input type="checkbox" class="todo-checkbox" ${task.completed ? 'checked' : ''}>
+              <span class="todo-text">${escapeHTML(task.title)}</span>
+              <span class="todo-badge badge-${task.category}">${task.category}</span>
+            </div>
+            <button class="todo-delete-btn" aria-label="Delete Task"><i class="fa-solid fa-trash-can"></i></button>
+          `;
+          
+          listContainer.appendChild(item);
+        });
+      }
+
+      // Calculations and status updates
+      const activeCount = tasks.filter(t => !t.completed).length;
+      todoCount.textContent = `${activeCount} task${activeCount === 1 ? '' : 's'} remaining`;
+
+      const completedCount = tasks.filter(t => t.completed).length;
+      const totalCount = tasks.length;
+      const pct = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+      
+      progressFill.style.width = `${pct}%`;
+      progressPercent.textContent = `${pct}%`;
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>'"]/g, 
+        tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+      );
+    }
+
+    // Add new task
+    function addTask() {
+      const title = todoInput.value.trim();
+      const category = todoCategory.value;
+      
+      if (!title) {
+        alert('Please specify a task name.');
+        return;
+      }
+
+      const newTask = {
+        id: Date.now().toString(),
+        title: title,
+        category: category,
+        completed: false
+      };
+
+      tasks.push(newTask);
+      saveTasks();
+      todoInput.value = '';
+      render();
+    }
+
+    // Event listeners
+    btnAdd.addEventListener('click', addTask);
+    
+    todoInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') addTask();
+    });
+
+    // Event delegation on list container
+    listContainer.addEventListener('click', (e) => {
+      const itemEl = e.target.closest('.todo-item');
+      if (!itemEl) return;
+      const id = itemEl.getAttribute('data-id');
+
+      // Checkbox click
+      if (e.target.classList.contains('todo-checkbox')) {
+        tasks = tasks.map(task => {
+          if (task.id === id) {
+            return { ...task, completed: e.target.checked };
+          }
+          return task;
+        });
+        saveTasks();
+        render();
+      }
+      
+      // Delete button click
+      if (e.target.closest('.todo-delete-btn')) {
+        tasks = tasks.filter(task => task.id !== id);
+        saveTasks();
+        render();
+      }
+    });
+
+    // Filter Buttons
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.getAttribute('data-filter');
+        render();
+      });
+    });
+
+    // Clear completed items
+    btnClearCompleted.addEventListener('click', () => {
+      tasks = tasks.filter(task => !task.completed);
+      saveTasks();
+      render();
+    });
+
+    // Start initialization
+    init();
+  </script>
+
+</body>
+</html>
